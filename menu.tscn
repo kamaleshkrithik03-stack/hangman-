@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cua1mswus7im4"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_lti8b"]
+font_size = 40
+
+[node name="menu" type="Node2D" unique_id=15639479]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1692235979]
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 1148.0
+offset_bottom = 644.0
+color = Color(0.774998, 0.8759162, 0.9999996, 1)
+
+[node name="title" type="Label" parent="." unique_id=57289813]
+modulate = Color(0, 0, 0, 1)
+self_modulate = Color(0, 0, 0, 1)
+offset_left = 485.0
+offset_top = 106.0
+offset_right = 695.0
+offset_bottom = 161.0
+text = "Hangman!!"
+label_settings = SubResource("LabelSettings_lti8b")
+
+[node name="levels" type="Node2D" parent="." unique_id=1681954281]
+
+[node name="level1" type="Button" parent="levels" unique_id=512770221]
+offset_left = 189.0
+offset_top = 273.0
+offset_right = 324.0
+offset_bottom = 304.0
+text = "Level 1- 5 letters"
+
+[node name="level2" type="Button" parent="levels" unique_id=2068506534]
+offset_left = 482.0
+offset_top = 274.0
+offset_right = 617.0
+offset_bottom = 305.0
+text = "Level 2- 8 letters"
+
+[node name="level3" type="Button" parent="levels" unique_id=72153034]
+offset_left = 726.0
+offset_top = 274.0
+offset_right = 926.0
+offset_bottom = 305.0
+text = "Level 3- a small sentence"
