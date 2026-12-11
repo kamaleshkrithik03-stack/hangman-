@@ -1,50 +1,99 @@
 [gd_scene format=3 uid="uid://crcggnt4cp1eo"]
 
+[ext_resource type="Texture2D" uid="uid://snw0naemjfxk" path="res://assets/—Pngtree—ground grass illustration_8210222.png" id="1_v38iq"]
 [ext_resource type="Texture2D" uid="uid://c4cpvatuu7qlg" path="res://assets/663f85bc96fc4afecc92e19321a0abb8.png" id="2_0e48y"]
 [ext_resource type="Texture2D" uid="uid://dcyy0vrfbyl6i" path="res://assets/ratticus/angry2.webp" id="2_dopym"]
 [ext_resource type="Texture2D" uid="uid://qfwgr32886mm" path="res://assets/images.png" id="3_ootpb"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wtcfe"]
-radius = 32.0
-height = 144.0
+radius = 28.0
+height = 88.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jpyye"]
-radius = 81.055534
+radius = 68.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v38iq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.9888646, 0.97824746, 0.7199685, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v8kj3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.9888646, 0.97824746, 0.7199685, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 20
 
 [node name="main" type="Node2D" unique_id=2032276603]
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=2147067127]
-offset_left = -2.0
-offset_top = -3.0
-offset_right = 1152.0
-offset_bottom = 644.0
+[node name="the environment" type="Node2D" parent="." unique_id=960830702]
+
+[node name="ColorRect" type="ColorRect" parent="the environment" unique_id=2147067127]
+offset_left = 2.0
+offset_top = -6.0
+offset_right = 1156.0
+offset_bottom = 641.0
 color = Color(9.62615e-07, 0.7789878, 0.987454, 1)
 
+[node name="ground" type="Sprite2D" parent="the environment" unique_id=1773969099]
+position = Vector2(569.5, 383)
+scale = Vector2(0.389, 0.172)
+texture = ExtResource("1_v38iq")
+
+[node name="noose" type="Sprite2D" parent="the environment" unique_id=1823564078]
+position = Vector2(871, 263.75)
+scale = Vector2(1, 1.526389)
+texture = ExtResource("3_ootpb")
+
 [node name="stickfigure area" type="Area2D" parent="." unique_id=1219818718]
-position = Vector2(776, 347)
+position = Vector2(773, 314)
 
 [node name="the hangman" type="Sprite2D" parent="stickfigure area" unique_id=1251714029]
-position = Vector2(-0.12499695, 1.500003)
 scale = Vector2(0.07718749, 0.06983568)
 texture = ExtResource("2_0e48y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="stickfigure area" unique_id=775900852]
-position = Vector2(4, 8)
 shape = SubResource("CapsuleShape2D_wtcfe")
 
 [node name="raticus are" type="Area2D" parent="." unique_id=1633564563]
 position = Vector2(528, 550)
 
 [node name="raticus" type="Sprite2D" parent="raticus are" unique_id=235284632]
-position = Vector2(-1.4799995, 0.40200043)
-scale = Vector2(0.031, 0.031)
+position = Vector2(-28.760002, -77.798996)
+scale = Vector2(0.027479175, 0.026237635)
 texture = ExtResource("2_dopym")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="raticus are" unique_id=225790025]
-position = Vector2(-3.8146973e-06, 0)
+position = Vector2(-28.000004, -76)
 shape = SubResource("CircleShape2D_jpyye")
 
-[node name="noose" type="Sprite2D" parent="." unique_id=1823564078]
-position = Vector2(871, 306)
-scale = Vector2(1, 1.2916666)
-texture = ExtResource("3_ootpb")
+[node name="Button" type="Button" parent="." unique_id=339213406]
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 155.0
+offset_bottom = 41.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_v38iq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v8kj3")
+text = "Reset"
