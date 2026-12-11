@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c4cpvatuu7qlg"
-path="res://.godot/imported/663f85bc96fc4afecc92e19321a0abb8.png-ab8276598f63dd331ca868f907f9b0ff.ctex"
+uid="uid://dcyy0vrfbyl6i"
+path="res://.godot/imported/angry2.webp-608d6831e377763319fb6c07b952ea51.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://663f85bc96fc4afecc92e19321a0abb8.png"
-dest_files=["res://.godot/imported/663f85bc96fc4afecc92e19321a0abb8.png-ab8276598f63dd331ca868f907f9b0ff.ctex"]
+source_file="res://assets/ratticus/angry2.webp"
+dest_files=["res://.godot/imported/angry2.webp-608d6831e377763319fb6c07b952ea51.ctex"]
 
 [params]
 
