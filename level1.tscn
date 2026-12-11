@@ -53,6 +53,9 @@ corner_detail = 20
 
 [node name="main" type="Node2D" unique_id=2032276603]
 script = ExtResource("1_crycw")
+raticus_speed = null
+fall_speed = null
+word_of_level1 = null
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]
 
@@ -99,7 +102,7 @@ position = Vector2(871, 263.75)
 scale = Vector2(1, 1.526389)
 texture = ExtResource("3_ootpb")
 
-[node name="ground" type="Area2D" parent="." unique_id=2009383199]
+[node name="ground" type="StaticBody2D" parent="." unique_id=1803027195]
 
 [node name="ground" type="Sprite2D" parent="ground" unique_id=1773969099]
 position = Vector2(569.5, 383)
