@@ -1,9 +1,14 @@
 [gd_scene format=3 uid="uid://crcggnt4cp1eo"]
 
+[ext_resource type="Script" uid="uid://bmls0oq8bo5ed" path="res://level_1.gd" id="1_crycw"]
 [ext_resource type="Texture2D" uid="uid://snw0naemjfxk" path="res://assets/—Pngtree—ground grass illustration_8210222.png" id="1_v38iq"]
 [ext_resource type="Texture2D" uid="uid://c4cpvatuu7qlg" path="res://assets/663f85bc96fc4afecc92e19321a0abb8.png" id="2_0e48y"]
 [ext_resource type="Texture2D" uid="uid://dcyy0vrfbyl6i" path="res://assets/ratticus/angry2.webp" id="2_dopym"]
 [ext_resource type="Texture2D" uid="uid://qfwgr32886mm" path="res://assets/images.png" id="3_ootpb"]
+[ext_resource type="Texture2D" uid="uid://b6g5vcb5x8fqk" path="res://assets/—Pngtree—soft white fluffy cloud drifting_20781349.png" id="3_v8kj3"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
+size = Vector2(1158, 156)
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wtcfe"]
 radius = 28.0
@@ -47,25 +52,63 @@ corner_radius_bottom_left = 3
 corner_detail = 20
 
 [node name="main" type="Node2D" unique_id=2032276603]
+script = ExtResource("1_crycw")
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]
 
 [node name="ColorRect" type="ColorRect" parent="the environment" unique_id=2147067127]
-offset_left = 2.0
-offset_top = -6.0
-offset_right = 1156.0
-offset_bottom = 641.0
+offset_left = -1.0
+offset_top = -4.0
+offset_right = 1153.0
+offset_bottom = 643.0
 color = Color(9.62615e-07, 0.7789878, 0.987454, 1)
 
-[node name="ground" type="Sprite2D" parent="the environment" unique_id=1773969099]
+[node name="Parallax2Dclouds2" type="Parallax2D" parent="the environment" unique_id=1124173598]
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(15, 0)
+
+[node name="clouds2" type="Sprite2D" parent="the environment/Parallax2Dclouds2" unique_id=753212720]
+position = Vector2(187, 133.99997)
+scale = Vector2(0.0439722, 0.03243816)
+texture = ExtResource("3_v8kj3")
+
+[node name="clouds3" type="Sprite2D" parent="the environment/Parallax2Dclouds2" unique_id=931491520]
+position = Vector2(684.1877, 135.6231)
+scale = Vector2(0.035049934, 0.026701527)
+texture = ExtResource("3_v8kj3")
+
+[node name="Parallax2Dclouds" type="Parallax2D" parent="the environment" unique_id=1701395269]
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(25, 0)
+
+[node name="clouds" type="Sprite2D" parent="the environment/Parallax2Dclouds" unique_id=63984011]
+position = Vector2(464, 173)
+scale = Vector2(0.0728, 0.0548)
+texture = ExtResource("3_v8kj3")
+
+[node name="clouds4" type="Sprite2D" parent="the environment/Parallax2Dclouds" unique_id=1569897635]
+position = Vector2(986.99994, 174)
+scale = Vector2(0.07639998, 0.0404)
+texture = ExtResource("3_v8kj3")
+
+[node name="the none interactive" type="Node2D" parent="." unique_id=312850403]
+
+[node name="noose" type="Sprite2D" parent="the none interactive" unique_id=1823564078]
+position = Vector2(871, 263.75)
+scale = Vector2(1, 1.526389)
+texture = ExtResource("3_ootpb")
+
+[node name="ground" type="Area2D" parent="." unique_id=2009383199]
+
+[node name="ground" type="Sprite2D" parent="ground" unique_id=1773969099]
 position = Vector2(569.5, 383)
 scale = Vector2(0.389, 0.172)
 texture = ExtResource("1_v38iq")
 
-[node name="noose" type="Sprite2D" parent="the environment" unique_id=1823564078]
-position = Vector2(871, 263.75)
-scale = Vector2(1, 1.526389)
-texture = ExtResource("3_ootpb")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ground" unique_id=799762435]
+position = Vector2(570, 560)
+shape = SubResource("RectangleShape2D_jpyye")
 
 [node name="stickfigure area" type="Area2D" parent="." unique_id=1219818718]
 position = Vector2(773, 314)
@@ -89,7 +132,17 @@ texture = ExtResource("2_dopym")
 position = Vector2(-28.000004, -76)
 shape = SubResource("CircleShape2D_jpyye")
 
-[node name="Button" type="Button" parent="." unique_id=339213406]
+[node name="Label" type="Label" parent="raticus are" unique_id=1628645259]
+offset_left = 18.0
+offset_top = -10.0
+offset_right = 595.0
+offset_bottom = 18.0
+theme_override_font_sizes/font_size = 20
+text = "poncho! this is where you 
+will end up as u failed to pay 
+rent- enjoy guessing the word💀💀"
+
+[node name="reset" type="Button" parent="." unique_id=339213406]
 offset_left = 14.0
 offset_top = 8.0
 offset_right = 155.0
@@ -97,3 +150,18 @@ offset_bottom = 41.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_v38iq")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_v8kj3")
 text = "Reset"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1024612589]
+
+[node name="Word label" type="Label" parent="CanvasLayer" unique_id=584130263]
+offset_right = 40.0
+offset_bottom = 23.0
+text = "__ __ __ __ __"
+
+[node name="no of trialsleft" type="Label" parent="CanvasLayer" unique_id=24640600]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="result" type="Label" parent="CanvasLayer" unique_id=1479079335]
+offset_right = 40.0
+offset_bottom = 23.0
