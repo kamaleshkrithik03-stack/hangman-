@@ -112,7 +112,31 @@ func _on_guess_submitted(new_text: String) -> void:
 			_finish_round(true, "ill get u nxt round poncho- or blargh will hehehe Word: %s" % target)
 		elif result:
 			result.text = "correct! '%s' is in the word." % letter
-	
+	else:
+		var previous_triesd := _no_of_tries_left
+		_no_of_tries_left = maxi(_no_of_tries_left - 1, 0)
+		_update_tries_display() 
+		if _no_of_tries_left == 0:
+			_is_falling = true
+			if guess:
+				guess.editable = false
+			if result:
+				result.text = "0 tries left! I got ya now poncho!!"
+		elif result:
+			result.text = "nope! %d -> %d tries lefr" % [previous_triesd, _no_of_tries_left]
+func _finish_round(won: bool, message: String) -> void:
+	if _round_over:
+		return
+	_round_over = true
+	if won:
+		_level1_passed = true
+	if guess: 
+		guess.editable = false
+	if result:
+		result.text = message
+	_returning_to_menu_after_delay()
+func _returning_to_menu_after_delay() -> void:
+	pass
 func _on_stickfigure_area_entered(area: Area2D) -> void:
 	pass
 func _on_stickfigure_body_entered(body: Node) -> void:
