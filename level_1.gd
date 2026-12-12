@@ -11,13 +11,15 @@ extends Node2D
 @export var raticus_speed:= 250.0
 @export var fall_speed:= 400.0
 @export var word_of_level1:= "ZILCH"
-
+@export var raticus_min_x: float = 80.0
+@export var raticus_max_x: float = 1052.0
 var _guessed_letters: Dictionary = {}
 var _no_of_tries_left: int = 6
 var _stickfigure_start_position: Vector2
 var _raticus_start_position: Vector2
 var _is_falling: bool = false
 var _round_over: bool = false
+var _raticus_direction: float = 1.0
 
 func _ready() -> void:
 	if stickfigure_area:
@@ -27,8 +29,62 @@ func _ready() -> void:
 	if raticus_are:
 		_raticus_start_position = raticus_are.position
 	if guess:
-		guess.text_submitted.connect()
+		guess.text_submitted.connect(_on_guess_submitted)
+	if reset:
+		reset.pressed.connect(_on_reset_pressed)
+	_start_round()
+func _process(delta: float) -> void:
+	if _round_over:
+		return
+	if raticus_are:
+		raticus_are.position.x += _raticus_direction * raticus_speed * delta
+		if raticus_are.position.x >= raticus_max_x:
+			raticus_are.position.x = raticus_max_x
+			_raticus_direction = -1.0
+		elif raticus_are.position.x <= raticus_min_x:
+			raticus_are.position.x = raticus_min_x
+			_raticus_direction = 1.0
+	if _is_falling and stickfigure_area:
+		stickfigure_area.position.y += fall_speed * delta
+func _start_round() -> void:
+	_guessed_letters.clear()
+	_no_of_tries_left = 6
+	_is_falling = false
+	_round_over = false
+	_raticus_direction = 1.0
+	
+	if stickfigure_area:
+		stickfigure_area.position = _stickfigure_start_position
+	if raticus_are:
+		raticus_are.position = _raticus_start_position
+	if result:
+		result.text = ""
+	if guess:
+		guess.editable = true
+		guess.text = ""
+		guess.grab_focus()
+	_update_word_display()
+	_update_tries_display()
+func _update_tries_display() -> void:
+	if no_of_trials_left:
+		no_of_trials_left.text = "tries left: %d" %_no_of_tries_left
+func _update_word_display() -> void:
+	if not Word_label:
+		return
+	var target := word_of_level1.to_upper()
+	var slots: PackedStringArray = []
+	for i in range(target.length()):
+		var ch := target.substr(i, 1)
+		if _guessed_letters.has(ch):
+			slots.append(ch)
+		else:
+			slots.append("__")
+	Word_label.text = " ".join(slots)
+func _on_guess_submitted(new_text: String) -> void:
+	pass
 func _on_stickfigure_area_entered(area: Area2D) -> void:
 	pass
 func _on_stickfigure_body_entered(body: Node) -> void:
 	pass
+func _on_reset_pressed() -> void:
+	_start_round()

@@ -53,9 +53,6 @@ corner_detail = 20
 
 [node name="main" type="Node2D" unique_id=2032276603]
 script = ExtResource("1_crycw")
-raticus_speed = null
-fall_speed = null
-word_of_level1 = null
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]
 
