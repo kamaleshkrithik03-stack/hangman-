@@ -121,9 +121,9 @@ func _on_guess_submitted(new_text: String) -> void:
 			if guess:
 				guess.editable = false
 			if result:
-				result.text = "0 tries left! I got ya now poncho!!"
+				result.text = "0 tries left! I got ya now poncho(or the ground)!!"
 		elif result:
-			result.text = "nope! %d -> %d tries lefr" % [previous_triesd, _no_of_tries_left]
+			result.text = "nope wrong boy! %d -> %d tries lefr" % [previous_triesd, _no_of_tries_left]
 func _finish_round(won: bool, message: String) -> void:
 	if _round_over:
 		return
@@ -136,11 +136,20 @@ func _finish_round(won: bool, message: String) -> void:
 		result.text = message
 	_returning_to_menu_after_delay()
 func _returning_to_menu_after_delay() -> void:
-	pass
+	if _returning_to_menu or menu_scene.is_empty():
+		return
+	_returning_to_menu = true
+	await get_tree().create_timer(return_to_menu).timeout
+	if is_inside_tree() and _round_over:
+		get_tree().change_scene_to_file(menu_scene)
 func _on_stickfigure_area_entered(area: Area2D) -> void:
-	pass
+	if _is_falling and not _round_over and area == raticus_are:
+		_is_falling = false
+		_finish_round(false, "ha ratticus got u fr this time rather than ground")
 func _on_stickfigure_body_entered(body: Node) -> void:
-	pass
+	if _is_fallingand not _round_overand body == ground:
+		_is_falling = false
+		_finish_round(false, "next time poncho there will be a nxt time and i will get u before the gnd does")
 func _on_reset_pressed() -> void:
 	_start_round()
 func _is_word_complete(target: String) -> bool:
