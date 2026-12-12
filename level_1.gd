@@ -13,6 +13,8 @@ extends Node2D
 @export var word_of_level1:= "ZILCH"
 @export var raticus_min_x: float = 80.0
 @export var raticus_max_x: float = 1052.0
+@export_file("*.tscn") var menu_scene: String = ""
+@export var return_to_menu: float = 1.5
 var _guessed_letters: Dictionary = {}
 var _no_of_tries_left: int = 6
 var _stickfigure_start_position: Vector2
@@ -20,7 +22,8 @@ var _raticus_start_position: Vector2
 var _is_falling: bool = false
 var _round_over: bool = false
 var _raticus_direction: float = 1.0
-
+var _level1_passed: bool = false
+var _returning_to_menu: bool = false
 func _ready() -> void:
 	if stickfigure_area:
 		_stickfigure_start_position = stickfigure_area.position
@@ -52,6 +55,7 @@ func _start_round() -> void:
 	_is_falling = false
 	_round_over = false
 	_raticus_direction = 1.0
+	_returning_to_menu = false
 	
 	if stickfigure_area:
 		stickfigure_area.position = _stickfigure_start_position
@@ -81,10 +85,42 @@ func _update_word_display() -> void:
 			slots.append("__")
 	Word_label.text = " ".join(slots)
 func _on_guess_submitted(new_text: String) -> void:
-	pass
+	var letter := new_text.strip_edges().to_upper()
+	if guess:
+		guess.text = ""
+		guess.grab_focus()
+	if _round_over or _is_falling:
+		return
+	if letter.length() != 1:
+		if result:
+			result.text = "type a letter and press enter"
+		return
+	var code := letter.unicode_at(0)
+	if code < 65  or code > 90:
+		if result:
+			result.text = "bruh no number"
+		return
+	if _guessed_letters.has(letter):
+		if result:
+			result.text = "u already guessed it brotha '%s'" % letter
+		return
+	_guessed_letters[letter] = true
+	var target := word_of_level1.to_upper()
+	if target.contains(letter):
+		_update_word_display()
+		if _is_word_complete(target):
+			_finish_round(true, "ill get u nxt round poncho- or blargh will hehehe Word: %s" % target)
+		elif result:
+			result.text = "correct! '%s' is in the word." % letter
+	
 func _on_stickfigure_area_entered(area: Area2D) -> void:
 	pass
 func _on_stickfigure_body_entered(body: Node) -> void:
 	pass
 func _on_reset_pressed() -> void:
 	_start_round()
+func _is_word_complete(target: String) -> bool:
+	for i in range(target.length()):
+		if not _guessed_letters.has(target.substr(i, 1)):
+			return false
+	return true
