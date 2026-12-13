@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cua1mswus7im4"]
 
-[ext_resource type="Texture2D" uid="uid://dij8oq43ftwbe" path="res://happy.webp" id="1_lti8b"]
+[ext_resource type="Texture2D" uid="uid://dij8oq43ftwbe" path="res://assets/blargh/happy.webp" id="1_lti8b"]
+[ext_resource type="Script" uid="uid://0dga800dmvl3" path="res://menu.gd" id="1_ouk20"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ouk20"]
 content_margin_left = 0.0
@@ -36,6 +37,7 @@ border_color = Color(0.26287508, 0.52531624, 1, 1)
 border_blend = true
 
 [node name="menu" type="Node2D" unique_id=15639479]
+script = ExtResource("1_ouk20")
 
 [node name="border" type="Panel" parent="." unique_id=1959540420]
 offset_right = 1152.0

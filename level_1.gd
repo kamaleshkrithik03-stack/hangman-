@@ -130,6 +130,7 @@ func _finish_round(won: bool, message: String) -> void:
 	_round_over = true
 	if won:
 		_level1_passed = true
+		State.level1_passed = true
 	if guess: 
 		guess.editable = false
 	if result:
@@ -147,9 +148,9 @@ func _on_stickfigure_area_entered(area: Area2D) -> void:
 		_is_falling = false
 		_finish_round(false, "ha ratticus got u fr this time rather than ground")
 func _on_stickfigure_body_entered(body: Node) -> void:
-	if _is_fallingand not _round_overand body == ground:
+	if _is_falling and not _round_over and body == ground:
 		_is_falling = false
-		_finish_round(false, "next time poncho there will be a nxt time and i will get u before the gnd does")
+		_finish_round(false, "next time poncho-there will be a nxt time and i will get u before the gnd does")
 func _on_reset_pressed() -> void:
 	_start_round()
 func _is_word_complete(target: String) -> bool:
