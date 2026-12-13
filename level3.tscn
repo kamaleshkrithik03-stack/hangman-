@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ble72s6hfop0o"]
 
-[ext_resource type="Script" uid="uid://bmls0oq8bo5ed" path="res://level_2.gd" id="1_21xmu"]
+[ext_resource type="Script" uid="uid://bmls0oq8bo5ed" path="res://level_3.gd" id="1_mu84n"]
 [ext_resource type="Texture2D" uid="uid://c4cpvatuu7qlg" path="res://assets/663f85bc96fc4afecc92e19321a0abb8.png" id="2_0e48y"]
 [ext_resource type="Texture2D" uid="uid://bdmgdjljf3s7b" path="res://assets/png-magical-flying-pirate-ship-watercraft-sailboat-vehicle_53876-634819.png" id="3_21xmu"]
 [ext_resource type="Texture2D" uid="uid://b6g5vcb5x8fqk" path="res://assets/—Pngtree—soft white fluffy cloud drifting_20781349.png" id="3_v8kj3"]
@@ -81,7 +81,7 @@ corner_radius_bottom_left = 3
 corner_detail = 5
 
 [node name="main" type="Node2D" unique_id=2032276603]
-script = ExtResource("1_21xmu")
+script = ExtResource("1_mu84n")
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]
 
@@ -196,13 +196,13 @@ offset_left = 548.0
 offset_top = 276.0
 offset_right = 642.0
 offset_bottom = 308.0
-text = "__ __ __ __ __ __ __ __"
+text = "__   __ __ __ __  __ __ __ __ __ __ __ __"
 
 [node name="LineEdit" type="LineEdit" parent="CanvasLayer/Word label" unique_id=1449826434]
 layout_mode = 0
 offset_left = -6.0
 offset_top = -3.0
-offset_right = 144.0
+offset_right = 242.0
 offset_bottom = 38.0
 
 [node name="no of trialsleft" type="Label" parent="CanvasLayer" unique_id=24640600]

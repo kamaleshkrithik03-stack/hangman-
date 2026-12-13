@@ -10,7 +10,7 @@ extends Node2D
 @export var reset: Button
 @export var blargh_speed:= 250.0
 @export var fall_speed:= 400.0
-@export var word_of_level2:= "RACLETTE" #hollypull by google this is my favorite dishhh in swizz
+@export var word_of_level3:= "I LOVE RACLETTE" #hollypull by google this is my favorite dishhh in swizz
 @export var blargh_min_x: float = 80.0
 @export var blargh_max_x: float = 1052.0
 @export_file("*.tscn") var menu_scene: String = ""
@@ -23,7 +23,7 @@ var _blargh_start_position: Vector2
 var _is_falling: bool = false
 var _round_over: bool = false
 var _blargh_direction: float = 1.0
-var _level2_passed: bool = false
+var _level3_passed: bool = false
 var _returning_to_menu: bool = false
 var elapsed_time := 0.0
 func _ready() -> void:
@@ -86,7 +86,7 @@ func _update_tries_display() -> void:
 func _update_word_display() -> void:
 	if not Word_label:
 		return
-	var target := word_of_level2.to_upper()
+	var target := word_of_level3.to_upper()
 	var slots: PackedStringArray = []
 	for i in range(target.length()):
 		var ch := target.substr(i, 1)
@@ -116,7 +116,7 @@ func _on_guess_submitted(new_text: String) -> void:
 			result.text = "u already guessed it brotha '%s'" % letter
 		return
 	_guessed_letters[letter] = true
-	var target := word_of_level2.to_upper()
+	var target := word_of_level3.to_upper()
 	if target.contains(letter):
 		_update_word_display()
 		if _is_word_complete(target):
@@ -140,8 +140,8 @@ func _finish_round(won: bool, message: String) -> void:
 		return
 	_round_over = true
 	if won:
-		_level2_passed = true
-		State.level2_passed = true
+		_level3_passed = true
+		State.level3_passed = true
 	if guess: 
 		guess.editable = false
 	if result:
@@ -169,7 +169,8 @@ func _on_reset_pressed() -> void:
 	_start_round()
 func _is_word_complete(target: String) -> bool:
 	for i in range(target.length()):
-		if not _guessed_letters.has(target.substr(i, 1)):
+		var ch := target.substr(i, 1)
+		if ch != " " and not _guessed_letters.has(ch):
 			return false
 	return true
 func trigger_the_splash(sea_rectangle: ColorRect, world_pos: Vector2, elapsed_time: float) -> void:
