@@ -51,8 +51,16 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 20
 
-[node name="main" type="Node2D" unique_id=2032276603]
+[node name="main" type="Node2D" unique_id=2032276603 node_paths=PackedStringArray("stickfigure_area", "raticus_are", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset")]
 script = ExtResource("1_crycw")
+stickfigure_area = NodePath("stickfigure area")
+raticus_are = NodePath("raticus are")
+Word_label = NodePath("CanvasLayer/Word label")
+ground = NodePath("ground")
+no_of_trials_left = NodePath("CanvasLayer/no of trialsleft")
+result = NodePath("CanvasLayer/result")
+guess = NodePath("CanvasLayer/Word label/LineEdit")
+reset = NodePath("reset")
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]
 
@@ -132,16 +140,6 @@ texture = ExtResource("2_dopym")
 position = Vector2(-28.000004, -76)
 shape = SubResource("CircleShape2D_jpyye")
 
-[node name="Label" type="Label" parent="raticus are" unique_id=1628645259]
-offset_left = 18.0
-offset_top = -10.0
-offset_right = 595.0
-offset_bottom = 18.0
-theme_override_font_sizes/font_size = 20
-text = "poncho! this is where you 
-will end up as u failed to pay 
-rent- enjoy guessing the word💀💀"
-
 [node name="reset" type="Button" parent="." unique_id=339213406]
 offset_left = 14.0
 offset_top = 8.0
@@ -154,14 +152,36 @@ text = "Reset"
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1024612589]
 
 [node name="Word label" type="Label" parent="CanvasLayer" unique_id=584130263]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 531.0
+offset_top = 269.0
+offset_right = 625.0
+offset_bottom = 301.0
 text = "__ __ __ __ __"
 
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/Word label" unique_id=1449826434]
+layout_mode = 0
+offset_left = -7.0
+offset_right = 88.0
+offset_bottom = 31.0
+
 [node name="no of trialsleft" type="Label" parent="CanvasLayer" unique_id=24640600]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 38.0
+offset_top = 176.0
+offset_right = 150.0
+offset_bottom = 203.0
 
 [node name="result" type="Label" parent="CanvasLayer" unique_id=1479079335]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = 268.0
+offset_top = 20.0
+offset_right = 420.0
+offset_bottom = 59.0
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1628645259]
+offset_left = 546.0
+offset_top = 540.0
+offset_right = 1123.0
+offset_bottom = 630.0
+theme_override_font_sizes/font_size = 20
+text = "poncho! this is where you 
+will end up as u failed to pay 
+rent- enjoy guessing the word💀💀"

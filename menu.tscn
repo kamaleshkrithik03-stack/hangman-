@@ -38,6 +38,7 @@ border_blend = true
 
 [node name="menu" type="Node2D" unique_id=15639479]
 script = ExtResource("1_ouk20")
+level1_scene = "uid://crcggnt4cp1eo"
 
 [node name="border" type="Panel" parent="." unique_id=1959540420]
 offset_right = 1152.0

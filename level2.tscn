@@ -1,0 +1,195 @@
+[gd_scene format=3 uid="uid://djsnua65ir7ul"]
+
+[ext_resource type="Script" uid="uid://bmls0oq8bo5ed" path="res://level_2.gd" id="1_21xmu"]
+[ext_resource type="Texture2D" uid="uid://c4cpvatuu7qlg" path="res://assets/663f85bc96fc4afecc92e19321a0abb8.png" id="2_0e48y"]
+[ext_resource type="Texture2D" uid="uid://qfwgr32886mm" path="res://assets/images.png" id="3_ootpb"]
+[ext_resource type="Texture2D" uid="uid://b6g5vcb5x8fqk" path="res://assets/—Pngtree—soft white fluffy cloud drifting_20781349.png" id="3_v8kj3"]
+[ext_resource type="Shader" uid="uid://gybawnal7wtd" path="res://level2.gdshader" id="5_21xmu"]
+[ext_resource type="Texture2D" uid="uid://dij8oq43ftwbe" path="res://assets/blargh/happy.webp" id="5_r6vdu"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_jpyye"]
+radius = 68.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
+size = Vector2(1158, 156)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_r6vdu"]
+shader = ExtResource("5_21xmu")
+shader_parameter/deep_color = Color(0.05, 0.35, 0.75, 0.85)
+shader_parameter/shallow_color = Color(0.18, 0.65, 0.95, 0.85)
+shader_parameter/foam_color = Color(0.85, 0.96, 1, 0.95)
+shader_parameter/wave_speed = 2.4
+shader_parameter/wave_freq_x = 12.0
+shader_parameter/wave_freq_y = 18.0
+shader_parameter/ripple_strength = 0.012
+shader_parameter/splash_uv = Vector2(0.5, 0.05)
+shader_parameter/splash_time = -10.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_wtcfe"]
+radius = 28.0
+height = 88.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v38iq"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.9888646, 0.97824746, 0.7199685, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v8kj3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.9888646, 0.97824746, 0.7199685, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 20
+
+[node name="main" type="Node2D" unique_id=2032276603]
+script = ExtResource("1_21xmu")
+
+[node name="the environment" type="Node2D" parent="." unique_id=960830702]
+
+[node name="ColorRect" type="ColorRect" parent="the environment" unique_id=2147067127]
+offset_left = 3.0
+offset_top = -8.0
+offset_right = 1157.0
+offset_bottom = 639.0
+color = Color(9.62615e-07, 0.7789878, 0.987454, 1)
+
+[node name="Parallax2Dclouds2" type="Parallax2D" parent="the environment" unique_id=1124173598]
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(15, 0)
+
+[node name="clouds2" type="Sprite2D" parent="the environment/Parallax2Dclouds2" unique_id=753212720]
+position = Vector2(187, 133.99997)
+scale = Vector2(0.0439722, 0.03243816)
+texture = ExtResource("3_v8kj3")
+
+[node name="clouds3" type="Sprite2D" parent="the environment/Parallax2Dclouds2" unique_id=931491520]
+position = Vector2(684.1877, 135.6231)
+scale = Vector2(0.035049934, 0.026701527)
+texture = ExtResource("3_v8kj3")
+
+[node name="Parallax2Dclouds" type="Parallax2D" parent="the environment" unique_id=1701395269]
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(25, 0)
+
+[node name="clouds" type="Sprite2D" parent="the environment/Parallax2Dclouds" unique_id=63984011]
+position = Vector2(464, 173)
+scale = Vector2(0.0728, 0.0548)
+texture = ExtResource("3_v8kj3")
+
+[node name="clouds4" type="Sprite2D" parent="the environment/Parallax2Dclouds" unique_id=1569897635]
+position = Vector2(986.99994, 174)
+scale = Vector2(0.07639998, 0.0404)
+texture = ExtResource("3_v8kj3")
+
+[node name="the none interactive" type="Node2D" parent="." unique_id=312850403]
+
+[node name="noose" type="Sprite2D" parent="the none interactive" unique_id=1823564078]
+position = Vector2(871, 263.75)
+scale = Vector2(1, 1.526389)
+texture = ExtResource("3_ootpb")
+
+[node name="blarghh" type="Area2D" parent="." unique_id=1633564563]
+position = Vector2(470, 538)
+
+[node name="blarghh" type="Sprite2D" parent="blarghh" unique_id=235284632]
+scale = Vector2(0.027479175, 0.026237635)
+texture = ExtResource("5_r6vdu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="blarghh" unique_id=225790025]
+shape = SubResource("CircleShape2D_jpyye")
+
+[node name="Happy" type="Sprite2D" parent="blarghh" unique_id=1616434953]
+position = Vector2(-56, 104)
+
+[node name="sea" type="StaticBody2D" parent="." unique_id=1803027195]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="sea" unique_id=799762435]
+position = Vector2(570, 560)
+shape = SubResource("RectangleShape2D_jpyye")
+
+[node name="ColorRect" type="ColorRect" parent="sea" unique_id=1627450509]
+material = SubResource("ShaderMaterial_r6vdu")
+offset_left = 1.0
+offset_top = 522.0
+offset_right = 1152.0
+offset_bottom = 641.0
+color = Color(0, 0.4117647, 0.7176471, 0.57254905)
+
+[node name="stickfigure area" type="Area2D" parent="." unique_id=1219818718]
+position = Vector2(773, 314)
+
+[node name="the hangman" type="Sprite2D" parent="stickfigure area" unique_id=1251714029]
+scale = Vector2(0.07718749, 0.06983568)
+texture = ExtResource("2_0e48y")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="stickfigure area" unique_id=775900852]
+shape = SubResource("CapsuleShape2D_wtcfe")
+
+[node name="reset" type="Button" parent="." unique_id=339213406]
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 155.0
+offset_bottom = 41.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_v38iq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_v8kj3")
+text = "Reset"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1024612589]
+
+[node name="Word label" type="Label" parent="CanvasLayer" unique_id=584130263]
+offset_left = 548.0
+offset_top = 276.0
+offset_right = 642.0
+offset_bottom = 308.0
+text = "__ __ __ __ __ __ __ __"
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/Word label" unique_id=1449826434]
+layout_mode = 0
+offset_left = -6.0
+offset_top = -3.0
+offset_right = 144.0
+offset_bottom = 38.0
+
+[node name="no of trialsleft" type="Label" parent="CanvasLayer" unique_id=24640600]
+offset_left = 38.0
+offset_top = 176.0
+offset_right = 150.0
+offset_bottom = 203.0
+
+[node name="result" type="Label" parent="CanvasLayer" unique_id=1479079335]
+offset_left = 268.0
+offset_top = 20.0
+offset_right = 420.0
+offset_bottom = 59.0
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1628645259]
+offset_left = 216.0
+offset_top = 335.0
+offset_right = 793.0
+offset_bottom = 425.0
+theme_override_font_sizes/font_size = 20
+text = "blarghhhhh blahh blahh 
+im hungry arghhhhhh "
