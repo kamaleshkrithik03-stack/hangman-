@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bmls0oq8bo5ed" path="res://level_2.gd" id="1_21xmu"]
 [ext_resource type="Texture2D" uid="uid://c4cpvatuu7qlg" path="res://assets/663f85bc96fc4afecc92e19321a0abb8.png" id="2_0e48y"]
-[ext_resource type="Texture2D" uid="uid://qfwgr32886mm" path="res://assets/images.png" id="3_ootpb"]
+[ext_resource type="Texture2D" uid="uid://bdmgdjljf3s7b" path="res://assets/png-magical-flying-pirate-ship-watercraft-sailboat-vehicle_53876-634819.png" id="3_21xmu"]
 [ext_resource type="Texture2D" uid="uid://b6g5vcb5x8fqk" path="res://assets/—Pngtree—soft white fluffy cloud drifting_20781349.png" id="3_v8kj3"]
 [ext_resource type="Shader" uid="uid://gybawnal7wtd" path="res://level2.gdshader" id="5_21xmu"]
 [ext_resource type="Texture2D" uid="uid://dij8oq43ftwbe" path="res://assets/blargh/happy.webp" id="5_r6vdu"]
@@ -63,16 +63,17 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 20
 
-[node name="main" type="Node2D" unique_id=2032276603]
+[node name="main" type="Node2D" unique_id=2032276603 node_paths=PackedStringArray("stickfigure_area")]
 script = ExtResource("1_21xmu")
+stickfigure_area = NodePath("stickfigure area")
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]
 
 [node name="ColorRect" type="ColorRect" parent="the environment" unique_id=2147067127]
-offset_left = 3.0
-offset_top = -8.0
-offset_right = 1157.0
-offset_bottom = 639.0
+offset_left = -9.0
+offset_top = 9.0
+offset_right = 1145.0
+offset_bottom = 656.0
 color = Color(9.62615e-07, 0.7789878, 0.987454, 1)
 
 [node name="Parallax2Dclouds2" type="Parallax2D" parent="the environment" unique_id=1124173598]
@@ -106,10 +107,17 @@ texture = ExtResource("3_v8kj3")
 
 [node name="the none interactive" type="Node2D" parent="." unique_id=312850403]
 
-[node name="noose" type="Sprite2D" parent="the none interactive" unique_id=1823564078]
-position = Vector2(871, 263.75)
-scale = Vector2(1, 1.526389)
-texture = ExtResource("3_ootpb")
+[node name="plank" type="ColorRect" parent="the none interactive" unique_id=2009183816]
+offset_left = 810.0
+offset_top = 461.0
+offset_right = 968.0
+offset_bottom = 478.0
+color = Color(0.47418386, 0.32885683, 0, 1)
+
+[node name="shipp" type="Sprite2D" parent="the none interactive" unique_id=1823564078]
+position = Vector2(1014, 396)
+scale = Vector2(0.5054054, 0.5023837)
+texture = ExtResource("3_21xmu")
 
 [node name="blarghh" type="Area2D" parent="." unique_id=1633564563]
 position = Vector2(470, 538)
@@ -130,16 +138,16 @@ position = Vector2(-56, 104)
 position = Vector2(570, 560)
 shape = SubResource("RectangleShape2D_jpyye")
 
-[node name="ColorRect" type="ColorRect" parent="sea" unique_id=1627450509]
+[node name="searectangle" type="ColorRect" parent="sea" unique_id=1627450509]
 material = SubResource("ShaderMaterial_r6vdu")
 offset_left = 1.0
 offset_top = 522.0
 offset_right = 1152.0
 offset_bottom = 641.0
-color = Color(0, 0.4117647, 0.7176471, 0.57254905)
+color = Color(0, 0.4117647, 0.7176471, 0)
 
 [node name="stickfigure area" type="Area2D" parent="." unique_id=1219818718]
-position = Vector2(773, 314)
+position = Vector2(850, 410)
 
 [node name="the hangman" type="Sprite2D" parent="stickfigure area" unique_id=1251714029]
 scale = Vector2(0.07718749, 0.06983568)
@@ -186,10 +194,10 @@ offset_right = 420.0
 offset_bottom = 59.0
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1628645259]
-offset_left = 216.0
-offset_top = 335.0
-offset_right = 793.0
-offset_bottom = 425.0
+offset_left = 139.0
+offset_top = 349.0
+offset_right = 716.0
+offset_bottom = 439.0
 theme_override_font_sizes/font_size = 20
 text = "blarghhhhh blahh blahh 
 im hungry arghhhhhh "
