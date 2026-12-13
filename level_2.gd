@@ -151,7 +151,7 @@ func _returning_to_menu_after_delay() -> void:
 	if _returning_to_menu or menu_scene.is_empty():
 		return
 	_returning_to_menu = true
-	await get_tree().create_timer(return_to_menu).timeout
+	await get_tree().create_timer(menu_return_after_delay).timeout
 	if is_inside_tree() and _round_over:
 		get_tree().change_scene_to_file(menu_scene)
 func _on_stickfigure_area_entered(area: Area2D) -> void:

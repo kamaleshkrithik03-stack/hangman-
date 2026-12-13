@@ -68,18 +68,8 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="main" type="Node2D" unique_id=2032276603 node_paths=PackedStringArray("stickfigure_area", "raticus_are", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset", "return_to_menu_button")]
+[node name="main" type="Node2D" unique_id=2032276603]
 script = ExtResource("1_crycw")
-stickfigure_area = NodePath("stickfigure area")
-raticus_are = NodePath("raticus are")
-Word_label = NodePath("CanvasLayer/Word label")
-ground = NodePath("ground")
-no_of_trials_left = NodePath("CanvasLayer/no of trialsleft")
-result = NodePath("CanvasLayer/result")
-guess = NodePath("CanvasLayer/Word label/LineEdit")
-reset = NodePath("reset")
-menu_scene = "uid://cua1mswus7im4"
-return_to_menu_button = NodePath("menu")
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]
 

@@ -80,23 +80,8 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="main" type="Node2D" unique_id=2032276603 node_paths=PackedStringArray("stickfigure_area", "blargh_are", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset")]
+[node name="main" type="Node2D" unique_id=2032276603]
 script = ExtResource("1_21xmu")
-stickfigure_area = NodePath("stickfigure area")
-blargh_are = NodePath("blarghh")
-Word_label = NodePath("CanvasLayer/Word label")
-ground = NodePath("sea")
-no_of_trials_left = NodePath("CanvasLayer/no of trialsleft")
-result = NodePath("CanvasLayer/result")
-guess = NodePath("CanvasLayer/Word label/LineEdit")
-reset = NodePath("reset")
-blargh_speed = null
-fall_speed = null
-word_of_level2 = null
-blargh_min_x = null
-blargh_max_x = null
-menu_scene = null
-return_to_menu = null
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]
 
@@ -196,7 +181,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_v38iq")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_v8kj3")
 text = "Reset"
 
-[node name="Button" type="Button" parent="." unique_id=1163933738]
+[node name="menu" type="Button" parent="." unique_id=1163933738]
 offset_left = 14.0
 offset_top = 51.0
 offset_right = 156.0
