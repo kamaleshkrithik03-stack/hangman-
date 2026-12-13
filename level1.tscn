@@ -68,8 +68,18 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="main" type="Node2D" unique_id=2032276603]
+[node name="main" type="Node2D" unique_id=2032276603 node_paths=PackedStringArray("stickfigure_area", "raticus_are", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset", "return_to_menu_button")]
 script = ExtResource("1_crycw")
+stickfigure_area = NodePath("stickfigure area")
+raticus_are = NodePath("raticus are")
+Word_label = NodePath("CanvasLayer/Word label")
+ground = NodePath("ground")
+no_of_trials_left = NodePath("CanvasLayer/no of trialsleft")
+result = NodePath("raticus are/result")
+guess = NodePath("CanvasLayer/Word label/LineEdit")
+reset = NodePath("reset")
+menu_scene = "uid://cua1mswus7im4"
+return_to_menu_button = NodePath("menu")
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]
 
@@ -140,6 +150,12 @@ shape = SubResource("CapsuleShape2D_wtcfe")
 [node name="raticus are" type="Area2D" parent="." unique_id=1633564563]
 position = Vector2(528, 550)
 
+[node name="result" type="Label" parent="raticus are" unique_id=1479079335]
+offset_left = -216.0
+offset_top = -187.0
+offset_right = -64.0
+offset_bottom = -148.0
+
 [node name="raticus" type="Sprite2D" parent="raticus are" unique_id=235284632]
 position = Vector2(-28.760002, -77.798996)
 scale = Vector2(0.027479175, 0.026237635)
@@ -186,12 +202,6 @@ offset_left = 970.0
 offset_top = 278.0
 offset_right = 1082.0
 offset_bottom = 305.0
-
-[node name="result" type="Label" parent="CanvasLayer" unique_id=1479079335]
-offset_left = 268.0
-offset_top = 20.0
-offset_right = 420.0
-offset_bottom = 59.0
 
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1628645259]
 offset_left = 546.0

@@ -80,8 +80,18 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="main" type="Node2D" unique_id=2032276603]
+[node name="main" type="Node2D" unique_id=2032276603 node_paths=PackedStringArray("stickfigure_area", "blargh_are", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset", "return_to_menu_button")]
 script = ExtResource("1_21xmu")
+stickfigure_area = NodePath("stickfigure area")
+blargh_are = NodePath("blarghh")
+Word_label = NodePath("CanvasLayer/Word label")
+ground = NodePath("sea")
+no_of_trials_left = NodePath("CanvasLayer/no of trialsleft")
+result = NodePath("blarghh/result")
+guess = NodePath("CanvasLayer/Word label/LineEdit")
+reset = NodePath("reset")
+menu_scene = "uid://cua1mswus7im4"
+return_to_menu_button = NodePath("menu")
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]
 
@@ -137,6 +147,12 @@ texture = ExtResource("3_21xmu")
 
 [node name="blarghh" type="Area2D" parent="." unique_id=1633564563]
 position = Vector2(470, 538)
+
+[node name="result" type="Label" parent="blarghh" unique_id=1479079335]
+offset_left = 21.0
+offset_top = -104.0
+offset_right = 173.0
+offset_bottom = -65.0
 
 [node name="blarghh" type="Sprite2D" parent="blarghh" unique_id=235284632]
 scale = Vector2(0.027479175, 0.026237635)
@@ -211,17 +227,11 @@ offset_top = 176.0
 offset_right = 150.0
 offset_bottom = 203.0
 
-[node name="result" type="Label" parent="CanvasLayer" unique_id=1479079335]
-offset_left = 268.0
-offset_top = 20.0
-offset_right = 420.0
-offset_bottom = 59.0
-
 [node name="Label" type="Label" parent="CanvasLayer" unique_id=1628645259]
-offset_left = 139.0
-offset_top = 349.0
-offset_right = 716.0
-offset_bottom = 439.0
+offset_left = 194.0
+offset_top = 365.0
+offset_right = 771.0
+offset_bottom = 455.0
 theme_override_font_sizes/font_size = 20
 text = "blarghhhhh blahh blahh 
 im hungry arghhhhhh "
