@@ -63,9 +63,40 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 20
 
-[node name="main" type="Node2D" unique_id=2032276603 node_paths=PackedStringArray("stickfigure_area")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_21xmu"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.24313726, 1, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8015985, 0.8481875, 1.540184e-06, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="main" type="Node2D" unique_id=2032276603 node_paths=PackedStringArray("stickfigure_area", "blargh_are", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset")]
 script = ExtResource("1_21xmu")
 stickfigure_area = NodePath("stickfigure area")
+blargh_are = NodePath("blarghh")
+Word_label = NodePath("CanvasLayer/Word label")
+ground = NodePath("sea")
+no_of_trials_left = NodePath("CanvasLayer/no of trialsleft")
+result = NodePath("CanvasLayer/result")
+guess = NodePath("CanvasLayer/Word label/LineEdit")
+reset = NodePath("reset")
+blargh_speed = null
+fall_speed = null
+word_of_level2 = null
+blargh_min_x = null
+blargh_max_x = null
+menu_scene = null
+return_to_menu = null
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]
 
@@ -164,6 +195,14 @@ offset_bottom = 41.0
 theme_override_styles/normal = SubResource("StyleBoxFlat_v38iq")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_v8kj3")
 text = "Reset"
+
+[node name="Button" type="Button" parent="." unique_id=1163933738]
+offset_left = 14.0
+offset_top = 51.0
+offset_right = 156.0
+offset_bottom = 80.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_21xmu")
+text = "Menu"
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1024612589]
 

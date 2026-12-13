@@ -14,7 +14,8 @@ extends Node2D
 @export var blargh_min_x: float = 80.0
 @export var blargh_max_x: float = 1052.0
 @export_file("*.tscn") var menu_scene: String = ""
-@export var return_to_menu: float = 1.5
+@export var menu_return_after_delay: float = 1.5
+@export var return_to_menu_button: Button
 var _guessed_letters: Dictionary = {}
 var _no_of_tries_left: int = 6
 var _stickfigure_start_position: Vector2
@@ -36,7 +37,15 @@ func _ready() -> void:
 		guess.text_submitted.connect(_on_guess_submitted)
 	if reset:
 		reset.pressed.connect(_on_reset_pressed)
+	if return_to_menu_button:
+		return_to_menu_button.pressed.connect(_on_return_to_menu_pressed)
 	_start_round()
+func _on_return_to_menu_pressed() -> void:
+	if _returning_to_menu or menu_scene.is_empty():
+		return
+	_returning_to_menu = true
+	_round_over = true
+	get_tree().change_scene_to_file(menu_scene)
 func _process(delta: float) -> void:
 	elapsed_time += delta
 	if _round_over:
