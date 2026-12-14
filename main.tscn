@@ -64,9 +64,6 @@ corner_detail = 5
 [node name="menu" type="Node2D" unique_id=15639479]
 script = ExtResource("1_0xm2m")
 level1_scene = "uid://crcggnt4cp1eo"
-level2_scene = "uid://djsnua65ir7ul"
-level3_scene = "uid://ble72s6hfop0o"
-bonus_level_scene = "uid://bi82qsca01up"
 
 [node name="border" type="Panel" parent="." unique_id=1959540420]
 offset_right = 1152.0
