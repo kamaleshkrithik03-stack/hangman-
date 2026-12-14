@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bi82qsca01up"]
 
+[ext_resource type="Script" uid="uid://r73oitflto6h" path="res://bonus_level.gd" id="1_j5v2g"]
 [ext_resource type="Texture2D" uid="uid://b6g5vcb5x8fqk" path="res://assets/—Pngtree—soft white fluffy cloud drifting_20781349.png" id="2_bm1lv"]
 [ext_resource type="Texture2D" uid="uid://snw0naemjfxk" path="res://assets/—Pngtree—ground grass illustration_8210222.png" id="3_km2uh"]
 [ext_resource type="Texture2D" uid="uid://qfwgr32886mm" path="res://assets/images.png" id="4_anlux"]
@@ -82,7 +83,18 @@ corner_radius_bottom_right = 20
 corner_radius_bottom_left = 20
 corner_detail = 5
 
-[node name="main" type="Node2D" unique_id=1376472205]
+[node name="main" type="Node2D" unique_id=1376472205 node_paths=PackedStringArray("stickfigure_area", "draggon_are", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset", "return_to_menu_button")]
+script = ExtResource("1_j5v2g")
+stickfigure_area = NodePath("stickfigure area")
+draggon_are = NodePath("the great dragon")
+Word_label = NodePath("CanvasLayer/Word label")
+ground = NodePath("ground")
+no_of_trials_left = NodePath("CanvasLayer/no of trialsleft")
+result = NodePath("the great dragon/result")
+guess = NodePath("CanvasLayer/Word label/LineEdit")
+reset = NodePath("reset")
+menu_scene = "uid://8hco8ed1ji37"
+return_to_menu_button = NodePath("menu")
 
 [node name="the environment" type="Node2D" parent="." unique_id=223253410]
 
