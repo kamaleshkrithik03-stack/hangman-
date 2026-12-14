@@ -157,8 +157,8 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_0xm2m")
 text = "BIGGER RED BUTTON"
 
 [node name="blargh" type="Sprite2D" parent="." unique_id=1577746106]
-position = Vector2(907.6252, 94.750015)
-scale = Vector2(0.019851146, 0.02283695)
+position = Vector2(941.1252, 115.250015)
+scale = Vector2(0.031051418, 0.029903479)
 texture = ExtResource("2_h2yge")
 
 [node name="ratticus" type="Sprite2D" parent="." unique_id=1427713401]

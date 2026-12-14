@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crcggnt4cp1eo"]
 
-[ext_resource type="Script" uid="uid://bmls0oq8bo5ed" path="res://level_3.gd" id="1_crycw"]
+[ext_resource type="Script" uid="uid://bmls0oq8bo5ed" path="res://level_1.gd" id="1_crycw"]
 [ext_resource type="Texture2D" uid="uid://snw0naemjfxk" path="res://assets/—Pngtree—ground grass illustration_8210222.png" id="1_v38iq"]
 [ext_resource type="Texture2D" uid="uid://c4cpvatuu7qlg" path="res://assets/663f85bc96fc4afecc92e19321a0abb8.png" id="2_0e48y"]
 [ext_resource type="Texture2D" uid="uid://dcyy0vrfbyl6i" path="res://assets/ratticus/angry2.webp" id="2_dopym"]
@@ -68,16 +68,17 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="main" type="Node2D" unique_id=2032276603 node_paths=PackedStringArray("stickfigure_area", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset", "return_to_menu_button")]
+[node name="main" type="Node2D" unique_id=2032276603 node_paths=PackedStringArray("stickfigure_area", "raticus_are", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset", "return_to_menu_button")]
 script = ExtResource("1_crycw")
 stickfigure_area = NodePath("stickfigure area")
+raticus_are = NodePath("raticus are")
 Word_label = NodePath("CanvasLayer/Word label")
 ground = NodePath("ground")
 no_of_trials_left = NodePath("CanvasLayer/no of trialsleft")
 result = NodePath("raticus are/result")
 guess = NodePath("CanvasLayer/Word label/LineEdit")
 reset = NodePath("reset")
-menu_scene = "uid://cua1mswus7im4"
+menu_scene = "uid://8hco8ed1ji37"
 return_to_menu_button = NodePath("menu")
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]

@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c4cpvatuu7qlg" path="res://assets/663f85bc96fc4afecc92e19321a0abb8.png" id="2_0e48y"]
 [ext_resource type="Texture2D" uid="uid://bdmgdjljf3s7b" path="res://assets/png-magical-flying-pirate-ship-watercraft-sailboat-vehicle_53876-634819.png" id="3_21xmu"]
 [ext_resource type="Texture2D" uid="uid://b6g5vcb5x8fqk" path="res://assets/—Pngtree—soft white fluffy cloud drifting_20781349.png" id="3_v8kj3"]
-[ext_resource type="Shader" uid="uid://gybawnal7wtd" path="res://level2.gdshader" id="5_21xmu"]
+[ext_resource type="Shader" uid="uid://gybawnal7wtd" path="res://level3.gdshader" id="5_21xmu"]
 [ext_resource type="Texture2D" uid="uid://dij8oq43ftwbe" path="res://assets/blargh/happy.webp" id="5_r6vdu"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_jpyye"]
@@ -80,18 +80,8 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="main" type="Node2D" unique_id=2032276603 node_paths=PackedStringArray("stickfigure_area", "blargh_are", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset", "return_to_menu_button")]
+[node name="main" type="Node2D" unique_id=2032276603]
 script = ExtResource("1_mu84n")
-stickfigure_area = NodePath("stickfigure area")
-blargh_are = NodePath("blarghh")
-Word_label = NodePath("CanvasLayer/Word label")
-ground = NodePath("sea")
-no_of_trials_left = NodePath("CanvasLayer/no of trialsleft")
-result = NodePath("blarghh/result")
-guess = NodePath("CanvasLayer/Word label/LineEdit")
-reset = NodePath("reset")
-menu_scene = "uid://cua1mswus7im4"
-return_to_menu_button = NodePath("menu")
 
 [node name="the environment" type="Node2D" parent="." unique_id=960830702]
 

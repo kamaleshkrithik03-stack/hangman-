@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://b6g5vcb5x8fqk" path="res://assets/—Pngtree—soft white fluffy cloud drifting_20781349.png" id="2_bm1lv"]
 [ext_resource type="Texture2D" uid="uid://snw0naemjfxk" path="res://assets/—Pngtree—ground grass illustration_8210222.png" id="3_km2uh"]
 [ext_resource type="Texture2D" uid="uid://qfwgr32886mm" path="res://assets/images.png" id="4_anlux"]
+[ext_resource type="Texture2D" uid="uid://uu8hamy1opv5" path="res://assets/vector-castle-front-view-pencil-hand-drawing-ready-to-color-73279704.png" id="5_bm1lv"]
 [ext_resource type="Texture2D" uid="uid://c4cpvatuu7qlg" path="res://assets/663f85bc96fc4afecc92e19321a0abb8.png" id="5_v75c0"]
 [ext_resource type="Texture2D" uid="uid://n1r5j5qti6j0" path="res://assets/dragon.webp" id="6_3a3je"]
 
@@ -68,7 +69,21 @@ corner_radius_bottom_right = 3
 corner_radius_bottom_left = 3
 corner_detail = 5
 
-[node name="main" type="Node2D" unique_id=1376472205 node_paths=PackedStringArray("stickfigure_area", "draggon_are", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset")]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5v2g"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 5
+
+[node name="main" type="Node2D" unique_id=1376472205 node_paths=PackedStringArray("stickfigure_area", "draggon_are", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset", "return_to_menu_button")]
 script = ExtResource("1_j5v2g")
 stickfigure_area = NodePath("stickfigure area")
 draggon_are = NodePath("the great dragon")
@@ -78,14 +93,16 @@ no_of_trials_left = NodePath("CanvasLayer/no of trialsleft")
 result = NodePath("the great dragon/result")
 guess = NodePath("CanvasLayer/Word label/LineEdit")
 reset = NodePath("reset")
+menu_scene = "uid://8hco8ed1ji37"
+return_to_menu_button = NodePath("menu")
 
 [node name="the environment" type="Node2D" parent="." unique_id=223253410]
 
 [node name="ColorRect" type="ColorRect" parent="the environment" unique_id=1117098848]
-offset_left = -1.0
-offset_top = -4.0
-offset_right = 1153.0
-offset_bottom = 643.0
+offset_left = 4.0
+offset_top = 2.0
+offset_right = 1158.0
+offset_bottom = 649.0
 color = Color(9.62615e-07, 0.7789878, 0.987454, 1)
 
 [node name="Parallax2Dclouds2" type="Parallax2D" parent="the environment" unique_id=898501235]
@@ -136,12 +153,17 @@ shape = SubResource("RectangleShape2D_bp1i4")
 [node name="the none interactive" type="Node2D" parent="." unique_id=836711988]
 
 [node name="noose" type="Sprite2D" parent="the none interactive" unique_id=82628016]
-position = Vector2(871, 263.75)
+position = Vector2(816, 262)
 scale = Vector2(1, 1.526389)
 texture = ExtResource("4_anlux")
 
+[node name="caastle" type="Sprite2D" parent="the none interactive" unique_id=1727684413]
+position = Vector2(1153, 271)
+scale = Vector2(0.64499307, 0.6427778)
+texture = ExtResource("5_bm1lv")
+
 [node name="stickfigure area" type="Area2D" parent="." unique_id=109318339]
-position = Vector2(773, 314)
+position = Vector2(721, 319)
 
 [node name="the hangman" type="Sprite2D" parent="stickfigure area" unique_id=2017097821]
 scale = Vector2(0.07718749, 0.06983568)
@@ -188,18 +210,19 @@ text = "Menu"
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2013895653]
 
 [node name="Word label" type="Label" parent="CanvasLayer" unique_id=1283229414]
-offset_left = 531.0
-offset_top = 269.0
-offset_right = 625.0
-offset_bottom = 301.0
+offset_left = 242.0
+offset_top = 286.0
+offset_right = 676.0
+offset_bottom = 318.0
 text = "__ __ __   __ __ __ __ __ __ __  __ __ __   __ __ __ __ __   __ __ __ __ __"
 
 [node name="LineEdit" type="LineEdit" parent="CanvasLayer/Word label" unique_id=1828028540]
 layout_mode = 0
-offset_left = -28.0
-offset_top = 4.0
-offset_right = 199.0
-offset_bottom = 35.0
+offset_left = -19.0
+offset_top = 3.0
+offset_right = 461.0
+offset_bottom = 34.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_j5v2g")
 
 [node name="no of trialsleft" type="Label" parent="CanvasLayer" unique_id=67977338]
 offset_left = 970.0
@@ -213,6 +236,6 @@ offset_top = 540.0
 offset_right = 1123.0
 offset_bottom = 630.0
 theme_override_font_sizes/font_size = 20
-text = "poncho! this is where you 
-will end up as u failed to pay 
-rent- enjoy guessing the word💀💀"
+text = "rawwwwwwwr!!!! u have 
+been put forth in my path of 
+protecting sir raticus"
