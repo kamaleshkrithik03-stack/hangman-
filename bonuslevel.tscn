@@ -1,0 +1,218 @@
+[gd_scene format=3 uid="uid://bi82qsca01up"]
+
+[ext_resource type="Script" uid="uid://r73oitflto6h" path="res://bonus_level.gd" id="1_j5v2g"]
+[ext_resource type="Texture2D" uid="uid://b6g5vcb5x8fqk" path="res://assets/—Pngtree—soft white fluffy cloud drifting_20781349.png" id="2_bm1lv"]
+[ext_resource type="Texture2D" uid="uid://snw0naemjfxk" path="res://assets/—Pngtree—ground grass illustration_8210222.png" id="3_km2uh"]
+[ext_resource type="Texture2D" uid="uid://qfwgr32886mm" path="res://assets/images.png" id="4_anlux"]
+[ext_resource type="Texture2D" uid="uid://c4cpvatuu7qlg" path="res://assets/663f85bc96fc4afecc92e19321a0abb8.png" id="5_v75c0"]
+[ext_resource type="Texture2D" uid="uid://n1r5j5qti6j0" path="res://assets/dragon.webp" id="6_3a3je"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bp1i4"]
+size = Vector2(1158, 156)
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pklw6"]
+radius = 28.0
+height = 88.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_bp1i4"]
+radius = 68.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pklw6"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.9888646, 0.97824746, 0.7199685, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bp1i4"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0, 0, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.9888646, 0.97824746, 0.7199685, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bvvno"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0, 0.24313726, 1, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.8015985, 0.8481875, 1.540184e-06, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+
+[node name="main" type="Node2D" unique_id=1376472205 node_paths=PackedStringArray("stickfigure_area", "draggon_are", "Word_label", "ground", "no_of_trials_left", "result", "guess", "reset")]
+script = ExtResource("1_j5v2g")
+stickfigure_area = NodePath("stickfigure area")
+draggon_are = NodePath("the great dragon")
+Word_label = NodePath("CanvasLayer/Word label")
+ground = NodePath("ground")
+no_of_trials_left = NodePath("CanvasLayer/no of trialsleft")
+result = NodePath("the great dragon/result")
+guess = NodePath("CanvasLayer/Word label/LineEdit")
+reset = NodePath("reset")
+
+[node name="the environment" type="Node2D" parent="." unique_id=223253410]
+
+[node name="ColorRect" type="ColorRect" parent="the environment" unique_id=1117098848]
+offset_left = -1.0
+offset_top = -4.0
+offset_right = 1153.0
+offset_bottom = 643.0
+color = Color(9.62615e-07, 0.7789878, 0.987454, 1)
+
+[node name="Parallax2Dclouds2" type="Parallax2D" parent="the environment" unique_id=898501235]
+scroll_scale = Vector2(0.2, 0.2)
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(15, 0)
+
+[node name="clouds2" type="Sprite2D" parent="the environment/Parallax2Dclouds2" unique_id=763468075]
+position = Vector2(187, 133.99997)
+scale = Vector2(0.0439722, 0.03243816)
+texture = ExtResource("2_bm1lv")
+
+[node name="clouds3" type="Sprite2D" parent="the environment/Parallax2Dclouds2" unique_id=823175624]
+position = Vector2(684.1877, 135.6231)
+scale = Vector2(0.035049934, 0.026701527)
+texture = ExtResource("2_bm1lv")
+
+[node name="clouds4" type="Sprite2D" parent="the environment/Parallax2Dclouds2" unique_id=954446374]
+position = Vector2(99, 241)
+scale = Vector2(0.035049934, 0.026701527)
+texture = ExtResource("2_bm1lv")
+
+[node name="Parallax2Dclouds" type="Parallax2D" parent="the environment" unique_id=447335988]
+repeat_size = Vector2(1152, 0)
+autoscroll = Vector2(25, 0)
+
+[node name="clouds" type="Sprite2D" parent="the environment/Parallax2Dclouds" unique_id=1853527608]
+position = Vector2(464, 173)
+scale = Vector2(0.0728, 0.0548)
+texture = ExtResource("2_bm1lv")
+
+[node name="clouds4" type="Sprite2D" parent="the environment/Parallax2Dclouds" unique_id=1169060285]
+position = Vector2(986.99994, 174)
+scale = Vector2(0.07639998, 0.0404)
+texture = ExtResource("2_bm1lv")
+
+[node name="ground" type="StaticBody2D" parent="." unique_id=278877674]
+
+[node name="ground" type="Sprite2D" parent="ground" unique_id=1912570023]
+position = Vector2(569.5, 383)
+scale = Vector2(0.389, 0.172)
+texture = ExtResource("3_km2uh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ground" unique_id=197720597]
+position = Vector2(570, 560)
+shape = SubResource("RectangleShape2D_bp1i4")
+
+[node name="the none interactive" type="Node2D" parent="." unique_id=836711988]
+
+[node name="noose" type="Sprite2D" parent="the none interactive" unique_id=82628016]
+position = Vector2(871, 263.75)
+scale = Vector2(1, 1.526389)
+texture = ExtResource("4_anlux")
+
+[node name="stickfigure area" type="Area2D" parent="." unique_id=109318339]
+position = Vector2(773, 314)
+
+[node name="the hangman" type="Sprite2D" parent="stickfigure area" unique_id=2017097821]
+scale = Vector2(0.07718749, 0.06983568)
+texture = ExtResource("5_v75c0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="stickfigure area" unique_id=476371772]
+shape = SubResource("CapsuleShape2D_pklw6")
+
+[node name="the great dragon" type="Area2D" parent="." unique_id=1239976875]
+position = Vector2(528, 550)
+
+[node name="result" type="Label" parent="the great dragon" unique_id=1608191790]
+offset_left = -216.0
+offset_top = -187.0
+offset_right = -64.0
+offset_bottom = -148.0
+
+[node name="the great dragon" type="Sprite2D" parent="the great dragon" unique_id=751438687]
+position = Vector2(-26.999989, -74.00001)
+scale = Vector2(0.080713846, 0.06576317)
+texture = ExtResource("6_3a3je")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="the great dragon" unique_id=867524192]
+position = Vector2(-28.000004, -76)
+shape = SubResource("CircleShape2D_bp1i4")
+
+[node name="reset" type="Button" parent="." unique_id=1819815526]
+offset_left = 14.0
+offset_top = 8.0
+offset_right = 155.0
+offset_bottom = 41.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_pklw6")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_bp1i4")
+text = "Reset"
+
+[node name="menu" type="Button" parent="." unique_id=218412436]
+offset_left = 14.0
+offset_top = 51.0
+offset_right = 156.0
+offset_bottom = 82.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_bvvno")
+text = "Menu"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=2013895653]
+
+[node name="Word label" type="Label" parent="CanvasLayer" unique_id=1283229414]
+offset_left = 531.0
+offset_top = 269.0
+offset_right = 625.0
+offset_bottom = 301.0
+text = "__ __ __   __ __ __ __ __ __ __  __ __ __   __ __ __ __ __   __ __ __ __ __"
+
+[node name="LineEdit" type="LineEdit" parent="CanvasLayer/Word label" unique_id=1828028540]
+layout_mode = 0
+offset_left = -28.0
+offset_top = 4.0
+offset_right = 199.0
+offset_bottom = 35.0
+
+[node name="no of trialsleft" type="Label" parent="CanvasLayer" unique_id=67977338]
+offset_left = 970.0
+offset_top = 278.0
+offset_right = 1082.0
+offset_bottom = 305.0
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=483424020]
+offset_left = 546.0
+offset_top = 540.0
+offset_right = 1123.0
+offset_bottom = 630.0
+theme_override_font_sizes/font_size = 20
+text = "poncho! this is where you 
+will end up as u failed to pay 
+rent- enjoy guessing the word💀💀"

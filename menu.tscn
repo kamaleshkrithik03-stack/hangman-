@@ -36,6 +36,18 @@ border_width_bottom = 20
 border_color = Color(0.26287508, 0.52531624, 1, 1)
 border_blend = true
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mae5d"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.101960786, 0.101960786, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+corner_detail = 5
+
 [node name="menu" type="Node2D" unique_id=15639479]
 script = ExtResource("1_ouk20")
 level1_scene = "uid://crcggnt4cp1eo"
@@ -111,6 +123,15 @@ theme_override_font_sizes/font_size = 32
 theme_override_styles/normal = SubResource("StyleBoxFlat_vsb4k")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_lti8b")
 text = "Level 3-( a small sentence)"
+
+[node name="Button" type="Button" parent="levels" unique_id=1437294670]
+offset_left = 196.0
+offset_top = 485.0
+offset_right = 914.0
+offset_bottom = 602.0
+theme_override_font_sizes/font_size = 72
+theme_override_styles/normal = SubResource("StyleBoxFlat_mae5d")
+text = "Big RED button"
 
 [node name="blargh" type="Sprite2D" parent="." unique_id=1577746106]
 position = Vector2(907.6252, 94.750015)

@@ -3,10 +3,11 @@ extends Node2D
 @export_file("*.tscn") var level1_scene: String = ""
 @export_file("*.tscn") var level2_scene: String = ""
 @export_file("*.tscn") var level3_scene: String = ""
-
+@export_file("*.tscn") var bonus_level_scene: String = ""
 @onready var level1_button: BaseButton = $levels/level1
 @onready var level2_button: BaseButton = $levels/level2
 @onready var level3_button: BaseButton = $levels/level3
+@onready var bonus_level_button: BaseButton = $levels/Button 
 @onready var description_label: Label = $description
 var _description: String = ""
 
@@ -20,21 +21,26 @@ func _ready() -> void:
 		level2_button.pressed.connect(_level2_pressed)
 	if level3_button:
 		level3_button.pressed.connect(_level3_pressed)
+	if bonus_level_button:
+		bonus_level_button.pressed.connect(_bonus_level_button_pressed)
 	_refresh_level_locks()
 func _refresh_level_locks() -> void:
 	var unlocked_level2: bool = State.level1_passed
 	var unlocked_level3: bool = State.level2_passed
-	if level3_button:
+	var unlocked_bonus_level_button: bool = State.level3_passed
+	if level2_button:
 		level2_button.disabled = not unlocked_level2
 		level2_button.modulate = Color.WHITE if unlocked_level2 else Color.LIGHT_GRAY
 	if level3_button:
 		level3_button.disabled = not unlocked_level3
 		level3_button.modulate = Color.WHITE if unlocked_level3 else Color.LIGHT_GRAY
+	if bonus_level_button:
+		bonus_level_button.disabled = not unlocked_bonus_level_button
 func _level1_pressed() -> void:
 	if not level1_scene.is_empty():
 		get_tree().change_scene_to_file(level1_scene)
 func _level2_pressed() -> void:
-	if not State.level2_passed:
+	if not State.level1_passed:
 		if description_label:
 			description_label.text = "escape me first poncho then go to blargh"
 		return
@@ -47,4 +53,10 @@ func _level3_pressed() -> void:
 		return
 	if not level3_scene.is_empty():
 		get_tree().change_scene_to_file(level3_scene)
-	
+func _bonus_level_button_pressed() -> void:
+	if not State.level3_passed:
+		if description_label:
+			description_label.text = "bruh first beat level 3 to push the big red button"
+		return
+	if not bonus_level_scene.is_empty():
+		get_tree().change_scene_to_file(bonus_level_scene)

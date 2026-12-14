@@ -192,13 +192,14 @@ offset_left = 531.0
 offset_top = 269.0
 offset_right = 625.0
 offset_bottom = 301.0
-text = "__ __ __   __ __ __ "
+text = "__ __ __   __ __ __ __ __ __ __  __ __ __   __ __ __ __ __   __ __ __ __ __"
 
 [node name="LineEdit" type="LineEdit" parent="CanvasLayer/Word label" unique_id=1828028540]
 layout_mode = 0
-offset_left = -34.0
-offset_right = 193.0
-offset_bottom = 31.0
+offset_left = -28.0
+offset_top = 4.0
+offset_right = 199.0
+offset_bottom = 35.0
 
 [node name="no of trialsleft" type="Label" parent="CanvasLayer" unique_id=67977338]
 offset_left = 970.0
