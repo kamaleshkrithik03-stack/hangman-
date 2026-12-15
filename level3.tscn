@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ble72s6hfop0o"]
 
-[ext_resource type="Script" uid="uid://bmls0oq8bo5ed" path="res://level_3.gd" id="1_mu84n"]
+[ext_resource type="Script"  path="res://level_3.gd" id="1_mu84n"]
 [ext_resource type="Texture2D" uid="uid://c4cpvatuu7qlg" path="res://assets/663f85bc96fc4afecc92e19321a0abb8.png" id="2_0e48y"]
 [ext_resource type="Texture2D" uid="uid://bdmgdjljf3s7b" path="res://assets/png-magical-flying-pirate-ship-watercraft-sailboat-vehicle_53876-634819.png" id="3_21xmu"]
 [ext_resource type="Texture2D" uid="uid://b6g5vcb5x8fqk" path="res://assets/—Pngtree—soft white fluffy cloud drifting_20781349.png" id="3_v8kj3"]
