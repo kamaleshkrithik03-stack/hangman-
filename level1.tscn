@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://crcggnt4cp1eo"]
 
-[ext_resource type="Script"  path="res://level_1.gd" id="1_crycw"]
+[ext_resource type="Script" uid="uid://bi546t6000j3p" path="res://level_1.gd" id="1_crycw"]
 [ext_resource type="Texture2D" uid="uid://snw0naemjfxk" path="res://assets/—Pngtree—ground grass illustration_8210222.png" id="1_v38iq"]
 [ext_resource type="Texture2D" uid="uid://c4cpvatuu7qlg" path="res://assets/663f85bc96fc4afecc92e19321a0abb8.png" id="2_0e48y"]
 [ext_resource type="Texture2D" uid="uid://dcyy0vrfbyl6i" path="res://assets/ratticus/angry2.webp" id="2_dopym"]

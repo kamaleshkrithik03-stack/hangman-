@@ -40,6 +40,7 @@ func _ready() -> void:
 	if return_to_menu_button:
 		return_to_menu_button.pressed.connect(_on_return_to_menu_pressed)
 	_start_round()
+	print("level2")
 func _on_return_to_menu_pressed() -> void:
 	if _returning_to_menu or menu_scene.is_empty():
 		return

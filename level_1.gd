@@ -45,6 +45,7 @@ func _on_return_to_menu_pressed() -> void:
 	_returning_to_menu = true
 	_round_over = true
 	get_tree().change_scene_to_file(menu_scene)
+	print("EXPORT TEST: LEVEL 1 - ZILCH")
 func _process(delta: float) -> void:
 	if _round_over:
 		return
